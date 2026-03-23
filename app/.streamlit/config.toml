@@ -1,0 +1,21 @@
+[theme]
+# Tema Blu Istituzionale Forzato - Water Management Dashboard
+# Colori fissi non modificabili dall'utente
+base = "light"
+primaryColor = "#2e5090"        # Blu istituzionale principale (bottoni, link, accenti)
+backgroundColor = "#FFFFFF"     # Sfondo bianco pulito e professionale
+secondaryBackgroundColor = "#f0f4f8"  # Sfondo secondario blu molto tenue
+textColor = "#1c3a6b"          # Testo blu scuro per massima leggibilità
+
+# Font settings - Sans serif per massima leggibilità istituzionale
+font = "sans serif"
+
+[server]
+port = 8501
+headless = true
+
+[browser]
+gatherUsageStats = false
+
+# Nota: Le opzioni wideMode e showErrorDetails sono state rimosse
+# Usare invece st.set_page_config(layout="wide") nel codice Python

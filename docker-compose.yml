@@ -1,0 +1,73 @@
+services:
+  # Database MySQL per l'applicazione - Inizializzazione da dump completo
+  mysql:
+    image: mysql:8.0
+    container_name: dighe_mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: APPero26!
+      # Il dump crea automaticamente il database e gli utenti
+    ports:
+      - "3306:3306"
+    volumes:
+      # Dump completo di produzione con database, tabelle, dati e vista ottimizzata
+      - ./database/Acque_Del_Sud_DUMP_COMPLETO.sql:/docker-entrypoint-initdb.d/01_init_database.sql:ro
+      # Volume per i dati persistenti
+      - mysql_data:/var/lib/mysql
+    networks:
+      - dighe_network
+    command: --default-authentication-plugin=mysql_native_password
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-pAPPero26!"]
+      timeout: 30s
+      retries: 15
+      interval: 5s
+
+  # Applicazione Streamlit - LOCAL VERSION con porta 8503
+  streamlit_app:
+    build: 
+      context: ./app
+      dockerfile: Dockerfile
+    container_name: dighe_streamlit
+    ports:
+      - "8503:8503"
+    environment:
+      - DB_HOST=mysql
+      - DB_PORT=3306
+      - DB_NAME=Acque_Del_Sud
+      - DB_USER=Streamlit_Reader
+      - DB_PASSWORD=APPero26!
+    volumes:
+      - ./app:/app
+    networks:
+      - dighe_network
+    depends_on:
+      mysql:
+        condition: service_healthy
+    restart: unless-stopped
+
+  # 🗄️ phpMyAdmin - Database Management
+  phpmyadmin:
+    image: phpmyadmin/phpmyadmin:latest
+    container_name: dighe_phpmyadmin
+    ports:
+      - "8081:80"
+    environment:
+      PMA_HOST: mysql
+      PMA_PORT: 3306
+      PMA_USER: Streamlit_Reader
+      PMA_PASSWORD: APPero26!
+      MYSQL_ROOT_PASSWORD: APPero26!
+      PMA_ABSOLUTE_URI: http://localhost:8080/
+    networks:
+      - dighe_network
+    depends_on:
+      - mysql
+    restart: unless-stopped
+
+volumes:
+  mysql_data:
+    driver: local
+
+networks:
+  dighe_network:
+    driver: bridge
