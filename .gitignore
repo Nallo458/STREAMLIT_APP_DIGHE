@@ -77,15 +77,15 @@ debug.log
 *.db
 
 # Environment files and secrets
-.env
-*.env
-streamlit_app.env
-.streamlit/secrets.toml
-.streamlit/credentials.toml
+# .env
+# *.env
+# streamlit_app.env
+# .streamlit/secrets.toml
+# .streamlit/credentials.toml
 
 # Configuration files with sensitive data
-config.py
-**/config.py
+# config.py
+# **/config.py
 
 # Docker
 # ignore local directories sometimes created during development
